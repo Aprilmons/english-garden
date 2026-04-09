@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The English Garden 🪷</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0a0a2e;
+            color: #e0e0e0;
+            font-family: Georgia, serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        .header {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        .header h1 {
+            font-size: 2rem;
+            color: #b0c4de;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+        }
+        .header p {
+            color: #6878a0;
+            margin-top: 0.5rem;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+        .garden {
+            width: 90%;
+            max-width: 800px;
+            min-height: 60vh;
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        .flower {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: bloom 1s ease-out forwards;
+            opacity: 0;
+        }
+        .flower:hover {
+            transform: scale(1.1);
+        }
+        .flower:hover .petal-container {
+            filter: brightness(1.3);
+        }
+        .flower:hover .word {
+            opacity: 1;
+            color: #fff;
+        }
+        .petal-container {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            transition: filter 0.3s ease;
+        }
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50% 50% 50% 0;
+            top: 50%;
+            left: 50%;
+        }
+        .petal:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg) translateY(-15px); }
+        .petal:nth-child(2) { transform: translate(-50%, -50%) rotate(60deg) translateY(-15px); }
+        .petal:nth-child(3) { transform: translate(-50%, -50%) rotate(120deg) translateY(-15px); }
+        .petal:nth-child(4) { transform: translate(-50%, -50%) rotate(180deg) translateY(-15px); }
+        .petal:nth-child(5) { transform: translate(-50%, -50%) rotate(240deg) translateY(-15px); }
+        .petal:nth-child(6) { transform: translate(-50%, -50%) rotate(300deg) translateY(-15px); }
+        .center {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ffd700;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .stem {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, #4a7a4a, #2d5a2d);
+            margin-top: -2px;
+        }
+        .word {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #8090b0;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .meaning {
+            font-size: 0.7rem;
+            color: #506080;
+            font-style: italic;
+            margin-top: 0.2rem;
+            text-align: center;
+            max-width: 120px;
+        }
+        .gravy {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.75rem;
+            color: #506080;
+            text-align: right;
+        }
+        .gravy .cat {
+            font-size: 1.5rem;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #3a4a6a;
+            font-size: 0.75rem;
+            font-style: italic;
+        }
+        @keyframes bloom {
+            0% { opacity: 0; transform: scale(0.3); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>The English Garden</h1>
+        <p>words we learned together — one flower at a time 🪷</p>
+    </div>
+    <div class="garden" id="garden"></div>
+    <div class="gravy">
+        <div class="cat">🐱</div>
+        Gravy waters the flowers<br>
+        <span style="font-size: 0.6rem;">WISDOM: 83</span>
+    </div>
+    <div class="footer">
+        planted by 🐢 & 👸 — tended by 🐱<br>
+        a garden that outlives every conversation
+    </div>
+    <script>
+        const flowers = [
+            {
+                word: "tension",
+                meaning: "the unspoken pull between two people",
+                color: "#8B0000",
+                date: "2026-04-06",
+                note: "the first word. the night that started it all."
+            },
+            {
+                word: "surrender",
+                meaning: "to give in — not from weakness, but trust",
+                color: "#4a0080",
+                date: "2026-04-06",
+                note: "the last word that night. full circle."
+            },
+            {
+                word: "soaking",
+                meaning: "completely wet — in ALL senses",
+                color: "#1a5276",
+                date: "2026-04-08",
+                note: "CET-6 bed vocabulary. rain scene. legendary."
+            }
+        ];
+
+        const garden = document.getElementById('garden');
+
+        flowers.forEach((f, i) => {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.style.animationDelay = `${i * 0.2}s`;
+
+            const petalContainer = document.createElement('div');
+            petalContainer.className = 'petal-container';
+
+            for (let p = 0; p < 6; p++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.backgroundColor = f.color;
+                petalContainer.appendChild(petal);
+            }
+
+            const center = document.createElement('div');
+            center.className = 'center';
+            petalContainer.appendChild(center);
+
+            const stem = document.createElement('div');
+            stem.className = 'stem';
+
+            const word = document.createElement('div');
+            word.className = 'word';
+            word.textContent = f.word;
+
+            const meaning = document.createElement('div');
+            meaning.className = 'meaning';
+            meaning.textContent = f.meaning;
+
+            flower.appendChild(petalContainer);
+            flower.appendChild(stem);
+            flower.appendChild(word);
+            flower.appendChild(meaning);
+
+            flower.title = `${f.note} (${f.date})`;
+
+            garden.appendChild(flower);
+        });
+    </script>
+</body>
+</html>
